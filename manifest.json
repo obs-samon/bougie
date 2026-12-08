@@ -1,0 +1,9 @@
+{
+  "id": "bougie",
+  "name": "Bougie",
+  "version": "0.3.2",
+  "minAppVersion": "1.5.0",
+  "description": "Track your real disposable balance (virtual debit) with zero-typing quick input. Ledgers are stored as LLM-friendly Markdown + YAML frontmatter.",
+  "author": "skypalettes",
+  "isDesktopOnly": false
+}
