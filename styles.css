@@ -1302,7 +1302,8 @@ body.bou-immersive .workspace-split.mod-root { mask-image: none; -webkit-mask-im
 .bou-page-eyebrow { font-size: var(--font-ui-smaller); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bou-page-title { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bou-page-head-actions { grid-area: actions; display: flex; align-items: center; gap: 6px; min-width: 0; }
-.bou-icon-btn:not(#_).bou-page-close { grid-area: close; width: 36px; height: 36px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); }
+.bou-page-head-tools { grid-area: close; display: flex; align-items: center; gap: 6px; }
+.bou-icon-btn:not(#_).bou-page-tool { width: 36px; height: 36px; border-radius: 50%; background: var(--background-modifier-hover); color: var(--text-muted); }
 
 .bou-month-nav { display: flex; align-items: center; gap: 2px; }
 .bou-month-nav-title { display: grid; min-width: 7em; text-align: center; font-weight: 800; font-size: 1.05rem; overflow: hidden; }
@@ -1505,3 +1506,47 @@ body.bou-immersive .workspace-split.mod-root { mask-image: none; -webkit-mask-im
 @media (prefers-reduced-motion: reduce) {
   .bou-app * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------------------------------------------------------------- のぞき見防止 */
+/* 表示中は控えめな枠、非表示中はアクセント色で塗りつぶす（ボタンだけで状態がわかるように） */
+.bou-privacy-toggle:not(#_) {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--bou-border);
+  background: var(--bou-surface);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.bou-privacy-toggle:not(#_):hover { border-color: var(--bou-accent); color: var(--text-normal); }
+.bou-privacy-toggle:not(#_):active { transform: scale(0.95); }
+.bou-privacy-toggle:not(#_):focus-visible { outline: 2px solid var(--bou-accent); outline-offset: 2px; }
+.bou-privacy-toggle:not(#_).is-hidden {
+  border-color: transparent;
+  background: var(--bou-accent);
+  color: var(--text-on-accent, #fff);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--bou-accent) 35%, transparent);
+}
+.bou-privacy-icon { display: inline-flex; animation: bou-pop 0.35s var(--bou-spring); }
+.bou-hero-privacy { margin-left: auto; display: inline-flex; position: relative; z-index: 1; }
+
+/* 伏せた金額は薄くして、隠れていることがわかるように */
+.is-masked:not(#_) { color: var(--text-faint); letter-spacing: 0.04em; }
+
+/* カレンダー: 収入・収支をひとまとめにして、隠す範囲とボタンを並べる */
+.bou-cal-totals { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.bou-cal-private { min-width: 0; padding: 6px 10px 8px; border-radius: var(--bou-radius-sm); border: 1px dashed transparent; background: var(--background-modifier-hover); transition: border-color 0.2s, background 0.2s; }
+.bou-cal-private.is-hidden { border-color: color-mix(in srgb, var(--bou-accent) 45%, transparent); background: color-mix(in srgb, var(--bou-accent) 6%, transparent); }
+.bou-cal-private-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+.bou-cal-private-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bou-cal-private-body .bou-cal-total { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
