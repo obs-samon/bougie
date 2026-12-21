@@ -1550,3 +1550,95 @@ body.bou-immersive .workspace-split.mod-root { mask-image: none; -webkit-mask-im
 .bou-cal-private-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
 .bou-cal-private-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .bou-cal-private-body .bou-cal-total { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* =====================================================================
+   金額を先に入れる記録（金額 → 支払元・カテゴリ の 2 段階）
+   ===================================================================== */
+/* 金額だけ記録（テンキーとは離して、押し間違えにくく） */
+.bou-amount-only:not(#_) {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  padding: 9px 12px;
+  border-radius: var(--bou-radius-sm);
+  border: 1.5px dashed color-mix(in srgb, var(--bou-orange) 55%, var(--bou-border));
+  color: var(--bou-orange);
+  font-size: var(--font-ui-small);
+  font-weight: 700;
+  transition: background 0.15s, transform 0.15s;
+  touch-action: manipulation;
+}
+.bou-amount-only:not(#_):hover { background: color-mix(in srgb, var(--bou-orange) 8%, transparent); }
+.bou-amount-only:not(#_):active { transform: scale(0.98); }
+.bou-amount-only:not(#_):disabled { cursor: not-allowed; opacity: 0.45; transform: none; background: none; }
+.bou-amount-only-hint { font-weight: 400; font-size: var(--font-ui-smaller); color: var(--text-muted); }
+
+/* 詳細の画面の先頭：入れた金額（タップで金額の画面に戻る） */
+.bou-amount-summary:not(#_) {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  cursor: pointer;
+  border: 1px solid var(--bou-border);
+  border-radius: var(--bou-radius);
+  padding: 9px 14px 8px;
+  background: var(--bou-surface-2);
+}
+.bou-amount-summary:not(#_).is-active { border-color: color-mix(in srgb, var(--bou-type) 60%, transparent); }
+.bou-amount-summary:not(#_):hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bou-type) 10%, transparent); }
+.bou-amount-value.is-empty { color: var(--text-faint); }
+.bou-amount-edit { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 0.72rem; color: var(--text-faint); }
+
+.bou-impact.is-detail { margin: 0 2px; }
+.bou-impact.is-pending.is-active { color: var(--bou-orange); }
+
+.bou-submit-row { display: grid; grid-template-columns: minmax(84px, 1fr) 3fr; gap: 8px; }
+.bou-submit-row .bou-key:not(#_) { height: 50px; font-family: var(--font-interface); }
+.bou-submit-back:not(#_) { font-size: var(--font-ui-small); color: var(--text-muted); }
+.bou-key-submit:not(#_) .bou-icon { flex-shrink: 0; }
+
+.bou-billing-box { padding: 10px 12px; border-radius: var(--bou-radius-sm); background: color-mix(in srgb, var(--bou-blue) 6%, transparent); border: 1px solid color-mix(in srgb, var(--bou-blue) 25%, transparent); }
+
+/* 未入力の記録 */
+.bou-pending-card { border-color: color-mix(in srgb, var(--bou-orange) 45%, transparent); }
+.bou-count-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; color: #fff; background: var(--bou-orange); }
+.bou-tx-icon.is-pending { --bou-t: var(--bou-orange); border: 1.5px dashed color-mix(in srgb, var(--bou-orange) 55%, transparent); }
+.bou-chip-badge.is-pending { background: color-mix(in srgb, var(--bou-orange) 16%, transparent); color: var(--bou-orange); }
+.bou-stack-pending { background: repeating-linear-gradient(135deg, var(--bou-orange) 0 4px, color-mix(in srgb, var(--bou-orange) 45%, transparent) 4px 8px); }
+.bou-dot.is-pending { background: repeating-linear-gradient(135deg, var(--bou-orange) 0 2px, color-mix(in srgb, var(--bou-orange) 45%, transparent) 2px 4px); }
+
+/* カードの請求バッジ（タップで内訳） */
+.bou-chip-btn:not(#_) { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; font-size: 0.7rem; padding: 1px 7px; border-radius: 6px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--bou-gold) 18%, transparent); color: var(--bou-gold); }
+.bou-chip-btn:not(#_).is-muted { background: var(--background-modifier-hover); color: var(--text-muted); font-weight: 500; }
+.bou-chip-btn:not(#_):hover { filter: brightness(1.1); text-decoration: underline; }
+
+/* =====================================================================
+   カードの請求の内訳（締め後に届いて次回に回った利用の付け替え）
+   ===================================================================== */
+.bou-stmt-lead { margin: 0; line-height: 1.6; }
+.bou-stmt-section { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--bou-radius); border: 1px solid var(--bou-border); background: var(--bou-surface-2); }
+.bou-stmt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.bou-stmt-total { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+.bou-stmt-total strong { font-size: 1.25rem; font-weight: 800; }
+.bou-stmt-breakdown { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.bou-stmt-confirm { display: flex; flex-direction: column; gap: 5px; }
+.bou-stmt-confirm input { width: 100%; font-family: var(--font-monospace); }
+.bou-stmt-diff { display: flex; align-items: flex-start; gap: 6px; padding: 8px 10px; border-radius: var(--bou-radius-sm); font-size: var(--font-ui-small); line-height: 1.5; color: var(--bou-orange); background: color-mix(in srgb, var(--bou-orange) 8%, transparent); }
+.bou-stmt-diff > .bou-icon { margin-top: 3px; flex-shrink: 0; }
+.bou-stmt-diff.is-ok { color: var(--bou-green); background: color-mix(in srgb, var(--bou-green) 10%, transparent); }
+.bou-stmt-list { display: flex; flex-direction: column; }
+.bou-stmt-row { display: flex; align-items: center; gap: 10px; padding: 8px 4px; transition: opacity 0.2s, background 0.2s; border-radius: var(--bou-radius-sm); }
+.bou-stmt-row + .bou-stmt-row { border-top: 1px solid var(--bou-border); }
+.bou-stmt-row.is-shifted .bou-stmt-main,
+.bou-stmt-row.is-shifted .bou-stmt-amount { opacity: 0.5; }
+.bou-stmt-row.is-shifted .bou-stmt-amount { text-decoration: line-through; }
+.bou-stmt-row.is-suggested { background: color-mix(in srgb, var(--bou-gold) 10%, transparent); }
+.bou-stmt-main { flex: 1; min-width: 0; }
+.bou-stmt-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: var(--font-ui-small); }
+.bou-stmt-amount { font-weight: 700; font-size: var(--font-ui-small); flex-shrink: 0; }
+.bou-pill:not(#_).bou-stmt-toggle { flex-shrink: 0; font-size: var(--font-ui-smaller); white-space: nowrap; }
