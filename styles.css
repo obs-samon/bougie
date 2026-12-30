@@ -1210,7 +1210,7 @@
 /* ---------------------------------------------------------------- ナビ（スマホ: 画面下に敷き詰めるバー） */
 /* Obsidian のツールバーを隠していないときは、その上に乗せる */
 body.is-phone:not(.bou-immersive) .bou-app { --bou-nav-lift: var(--view-bottom-spacing, 0px); --bou-nav-safe: 0px; }
-/* Bougie 表示中は Obsidian のツールバーと下端のフェードを外す（設定 → Bougie で切り替え） */
+/* Bougie 表示中は Obsidian のツールバーと下端のフェードを外す（下部バー本体は main.ts の setNavbarHidden で隠す。これは古い Obsidian 向けの保険） */
 body.bou-immersive .mobile-navbar,
 body.bou-immersive .mobile-toolbar { display: none !important; }
 body.bou-immersive .workspace-split.mod-root { mask-image: none; -webkit-mask-image: none; }
